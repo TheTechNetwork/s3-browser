@@ -6,5 +6,8 @@
     "@pulumi/command": "1.2.1",
     "@pulumi/pulumi": "3.248.0",
     "pulumi-aws-tags": "2.1.0"
+  },
+  "overrides": {
+    "color-convert": "npm:@unabandoned/color-convert@^3.3.0"
   }
 }
