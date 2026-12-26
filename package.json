@@ -76,5 +76,14 @@
     "react-dom": "18.3.1",
     "react-icons": "5.4.0",
     "react-router-dom": "6.28.1"
+  },
+  "overrides": {
+    "color-convert": "npm:@unabandoned/color-convert@^3.3.0",
+    "escodegen": "npm:@unabandoned/escodegen@^2.2.1",
+    "events": "npm:@unabandoned/events@^3.3.8",
+    "readable-stream": "npm:@unabandoned/readable-stream@^4.9.0",
+    "send": "npm:@unabandoned/send@^2.1.0",
+    "serve-static": "npm:@unabandoned/serve-static@^4.0.0",
+    "string_decoder": "npm:@unabandoned/string_decoder@^1.4.4"
   }
 }
