@@ -8,6 +8,7 @@
     "pulumi-aws-tags": "2.1.0"
   },
   "overrides": {
-    "color-convert": "npm:@unabandoned/color-convert@^3.3.0"
+    "color-convert": "npm:@unabandoned/color-convert@^3.3.0",
+    "debug": "npm:@unabandoned/debug@^5.0.0"
   }
 }
