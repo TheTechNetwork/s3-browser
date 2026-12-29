@@ -1,6 +1,5 @@
-import React, { Fragment, useEffect } from "react";
-import PropTypes from "prop-types";
-import { Link as ReactRouterLink, useSearchParams } from "react-router-dom";
+import { Fragment, useEffect } from "react";
+import { Link as ReactRouterLink, useSearchParams } from "react-router";
 import {
   Box,
   VStack,
@@ -86,10 +85,6 @@ function Navigation({ prefix }) {
   );
 }
 
-Navigation.propTypes = {
-  prefix: PropTypes.string,
-};
-
 function Listing({ prefix }) {
   const { status, data, error } = useContents(prefix);
   console.debug(`Query status: ${status}`);
@@ -107,7 +102,7 @@ function Listing({ prefix }) {
         <Table.Body>
           {(() => {
             switch (status) {
-              case "loading":
+              case "pending":
                 return (
                   <Table.Row>
                     <Table.Cell colSpan={3} textAlign="center">
@@ -174,7 +169,3 @@ function Listing({ prefix }) {
     </Box>
   );
 }
-
-Listing.propTypes = {
-  prefix: PropTypes.string,
-};

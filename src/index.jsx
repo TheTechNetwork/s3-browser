@@ -1,5 +1,5 @@
 import { initializeFaro } from "@grafana/faro-web-sdk";
-import React from "react";
+import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "./App";
 
@@ -17,9 +17,9 @@ if (process.env.FARO_ENDPOINT_URL) {
 const container = document.getElementById("root");
 const root = createRoot(container);
 root.render(
-  <React.StrictMode>
+  <StrictMode>
     <App />
-  </React.StrictMode>
+  </StrictMode>
 );
 
 // https://webpack.js.org/concepts/hot-module-replacement/
