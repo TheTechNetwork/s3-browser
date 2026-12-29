@@ -44,5 +44,8 @@ const listContents = async (prefix) => {
 };
 
 export const useContents = (prefix) => {
-  return useQuery(["contents", prefix], () => listContents(prefix));
+  return useQuery({
+    queryKey: ["contents", prefix],
+    queryFn: () => listContents(prefix),
+  });
 };

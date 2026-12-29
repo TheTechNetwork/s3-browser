@@ -1,16 +1,11 @@
-const HtmlWebpackPlugin = require("html-webpack-plugin");
-const InlineChunkHtmlPlugin = require("react-dev-utils/InlineChunkHtmlPlugin");
-const InlineIconHtmlPlugin = require("html-webpack-inline-icon-plugin");
 const TerserPlugin = require("terser-webpack-plugin");
-const { merge } = require("webpack-merge");
 const common = require("./webpack.common.js");
+const InlineAssetsPlugin = require("./inlineAssetsPlugin.js");
 
-module.exports = merge(common, {
+module.exports = {
+  ...common,
   mode: "production",
-  plugins: [
-    new InlineChunkHtmlPlugin(HtmlWebpackPlugin, [/main/]),
-    new InlineIconHtmlPlugin(HtmlWebpackPlugin, [/favicon/]),
-  ],
+  plugins: [...common.plugins, new InlineAssetsPlugin()],
   optimization: {
     minimize: true,
     minimizer: [
@@ -22,4 +17,4 @@ module.exports = merge(common, {
     ],
   },
   devtool: "source-map",
-});
+};

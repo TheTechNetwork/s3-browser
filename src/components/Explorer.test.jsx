@@ -1,12 +1,14 @@
-import React from "react";
 import { screen, waitForElementToBeRemoved } from "@testing-library/react";
 import "@testing-library/jest-dom";
-import { S3Client, ListObjectsV2Command } from "@aws-sdk/client-s3";
-import { mockClient } from "aws-sdk-client-mock";
+import { S3Client } from "@aws-sdk/client-s3";
 import { renderWithProviders } from "../tests/helpers";
 import Explorer from "./Explorer";
 
-const s3Mock = mockClient(S3Client);
+const sendMock = jest.spyOn(S3Client.prototype, "send");
+
+afterAll(() => {
+  sendMock.mockRestore();
+});
 
 describe("successful data fetching", () => {
   beforeAll(() => {
@@ -15,16 +17,8 @@ describe("successful data fetching", () => {
     // ├── folder
     // │   └── file.txt
     // └── index.html
-    s3Mock.reset();
-    s3Mock
-      .on(ListObjectsV2Command)
-      .resolves({})
-      .on(ListObjectsV2Command, {
-        Bucket: process.env.BUCKET_NAME,
-        Prefix: "",
-        Delimiter: "/",
-      })
-      .resolves({
+    const contents = {
+      "": {
         CommonPrefixes: [{ Prefix: "folder/" }],
         Contents: [
           {
@@ -33,13 +27,8 @@ describe("successful data fetching", () => {
             Size: 100,
           },
         ],
-      })
-      .on(ListObjectsV2Command, {
-        Bucket: process.env.BUCKET_NAME,
-        Prefix: "folder/",
-        Delimiter: "/",
-      })
-      .resolves({
+      },
+      "folder/": {
         Contents: [
           {
             Key: "folder/file.txt",
@@ -47,7 +36,13 @@ describe("successful data fetching", () => {
             Size: 200,
           },
         ],
-      });
+      },
+    };
+    sendMock.mockImplementation(async ({ input }) =>
+      input.Bucket === process.env.BUCKET_NAME && input.Delimiter === "/"
+        ? (contents[input.Prefix] ?? {})
+        : {}
+    );
   });
 
   test("renders basic layout", async () => {
@@ -102,8 +97,7 @@ describe("successful data fetching", () => {
 describe("failed data fetching", () => {
   beforeAll(() => {
     // Throw an error when listing the bucket.
-    s3Mock.reset();
-    s3Mock.on(ListObjectsV2Command).rejects("Error");
+    sendMock.mockRejectedValue(new Error("Error"));
   });
 
   test("shows error message", async () => {

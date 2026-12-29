@@ -1,7 +1,5 @@
-import React from "react";
-import PropTypes from "prop-types";
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
-import { BrowserRouter } from "react-router-dom";
+import { BrowserRouter } from "react-router";
 import { render } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ChakraProvider, defaultSystem } from "@chakra-ui/react";
@@ -21,10 +19,6 @@ function ProvidersWrapper({ children }) {
     </ChakraProvider>
   );
 }
-
-ProvidersWrapper.propTypes = {
-  children: PropTypes.node.isRequired,
-};
 
 export const renderWithProviders = (ui, { route = "/" } = {}) => {
   window.history.pushState({}, "", route);

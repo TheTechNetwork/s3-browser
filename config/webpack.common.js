@@ -16,7 +16,7 @@ const envVars = {
 };
 
 // Load variables from .env file into environment.
-dotenv.config({ override: false });
+dotenv.config({ override: false, quiet: true });
 
 // Merge supported variables from the environment with the defaults
 // (see https://github.com/motdotla/dotenv#how-come-my-environment-variables-are-not-showing-up-for-react).
@@ -43,7 +43,7 @@ module.exports = {
     ],
   },
   resolve: {
-    extensions: ["*", ".js", ".jsx"],
+    extensions: [".js", ".jsx"],
   },
   plugins: [
     new DefinePlugin({

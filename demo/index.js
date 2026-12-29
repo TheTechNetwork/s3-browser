@@ -6,7 +6,7 @@ const command = require("@pulumi/command");
 const { registerAutoTags } = require("pulumi-aws-tags");
 const fs = require("node:fs");
 const path = require("node:path");
-const mime = require("mime");
+const { default: mime } = require("mime");
 
 const config = new pulumi.Config();
 const faroEndpointUrl = config.getSecret("faro_endpoint_url");
